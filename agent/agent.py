@@ -5,7 +5,7 @@ from langchain.agents import create_agent
 from prompts import agent_system_prompt
 from objects import Answer
 from langgraph.checkpoint.memory import InMemorySaver
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import HumanMessage, AIMessage
 from uuid import uuid4
 
 load_dotenv()
@@ -17,12 +17,10 @@ agent = create_agent(
     model=model,
     tools=tools,
     system_prompt=agent_system_prompt,
-    response_format=Answer,
     checkpointer=InMemorySaver(),
 )
 
-# Separate model chain used only for parsing the final structured output
-structured_model = model.with_structured_output(Answer)
+DONE_KEYWORDS = ["ticket has been issued", "refund ticket", "no refund", "not eligible", "cannot process"]
 
 
 def run_conversation():
@@ -33,7 +31,10 @@ def run_conversation():
 
     while conversation:
         response = agent.invoke({"messages": [question]}, config=config)
-        structured_response = response["structured_response"]
+        last_message = response["messages"][-1].content
+
+        is_done = any(kw in last_message.lower() for kw in DONE_KEYWORDS)
+        structured_response = Answer(answer=last_message, conversation=not is_done)
 
         print(structured_response.answer)
 

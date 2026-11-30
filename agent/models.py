@@ -5,8 +5,8 @@ from langchain.chat_models import init_chat_model
 load_dotenv()
 
 #model initilization
-model=init_chat_model(model="gemini-3.5-flash-lite", model_provider="google_genai")
+model=init_chat_model(model="openai/gpt-oss-120b", model_provider="groq")
 
 #testing model
-response=model.invoke("Hello, how are you?")
-print(response.content)
+#response=model.invoke("Hello, how are you?")
+#print(response.content)
