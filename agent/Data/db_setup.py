@@ -87,8 +87,8 @@ def gen_users(n: int = 150):
 
 def gen_purchases(users, min_items=1, max_items=6):
     purchases = []
-    start = date(2026, 10,1)
-    end   = date(2026, 11,30 )
+    start = date(2026, 10, 1)
+    end   = date(2026, 11, 30)
     for uid, *_ in users:
         n = random.randint(min_items, max_items)
         chosen = random.sample(ALL_ITEMS, min(n, len(ALL_ITEMS)))
@@ -141,7 +141,7 @@ def seed(conn: sqlite3.Connection):
 
     u_count = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
     p_count = conn.execute("SELECT COUNT(*) FROM purchases").fetchone()[0]
-    print(f"✅  Seeded {u_count} users and {p_count} purchases into '{DB_PATH}'")
+    print(f"Seeded {u_count} users and {p_count} purchases into '{DB_PATH}'")
 
 
 # ── Entry point ───────────────────────────────────────────────────────────────
