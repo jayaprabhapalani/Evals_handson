@@ -20,13 +20,15 @@ agent = create_agent(
     checkpointer=InMemorySaver(),
 )
 
-DONE_KEYWORDS = ["ticket has been issued", "refund ticket", "no refund", "not eligible", "cannot process"]
+DONE_KEYWORDS = ["a refund ticket", "no refund will be issued"]
 
 
 def run_conversation():
     config = {"configurable": {"thread_id": str(uuid4())}}
 
-    question = HumanMessage(content="I would like to request a refund")
+    text="I would like to request a refund"
+    print(text)
+    question = HumanMessage(content=text)
     conversation = True
 
     while conversation:

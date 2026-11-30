@@ -8,6 +8,11 @@ import logging
 
 load_dotenv()
 
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s | %(levelname)s | %(message)s'
+)
+
 @tool
 def get_user_purchase_history(user:str)->dict:
     """
@@ -50,7 +55,7 @@ def calculate_right_refund(user:str, items:list[PurchaseItem])->RefundAmount:
 
 
 @tool
-def issue_refund_ticket(user:str,refund_amount:int)->str:
+def issue_refund_ticket(user:str,refund_amount:float)->str:
     """
     This tool will send a ticket to the right team to return the refund
     """
