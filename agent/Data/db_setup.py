@@ -87,8 +87,8 @@ def gen_users(n: int = 150):
 
 def gen_purchases(users, min_items=1, max_items=6):
     purchases = []
-    start = date(2026, 1, 1)
-    end   = date(2026, 11, 1)
+    start = date(2026, 10,1)
+    end   = date(2026, 11,30 )
     for uid, *_ in users:
         n = random.randint(min_items, max_items)
         chosen = random.sample(ALL_ITEMS, min(n, len(ALL_ITEMS)))

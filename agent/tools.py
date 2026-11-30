@@ -2,7 +2,7 @@ from langchain_core.tools import tool
 from Data import get_user,get_user_purchases
 from dotenv import load_dotenv
 from objects import PurchaseItem,RefundAmount
-from datetime import date
+from datetime import date, timedelta
 import logging
 
 
@@ -37,10 +37,13 @@ def calculate_right_refund(user:str, items:list[PurchaseItem])->RefundAmount:
         total_refund=0
         purchases=get_user_purchases(username=user)
         
+        cutoff = date.today() - timedelta(days=30)
         for item in items:
             for purchase in purchases:
                 if purchase["item_name"] == item.name:
-                    total_refund += purchase["price"]
+                    purchase_date = date.fromisoformat(purchase["purchase_date"])
+                    if purchase_date >= cutoff:
+                        total_refund += purchase["price"]
         return RefundAmount(amount=round(total_refund, 2))
 
     return RefundAmount(amount=0)
