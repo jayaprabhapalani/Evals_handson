@@ -4,3 +4,4 @@ langgraph
 deepeval
 pydantic
 python-dotenv
+langchain-groq
